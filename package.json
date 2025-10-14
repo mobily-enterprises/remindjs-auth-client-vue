@@ -1,6 +1,6 @@
 {
   "name": "jskit-auth-client",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "type": "module",
   "exports": {
     ".": {
@@ -9,6 +9,10 @@
     }
   },
   "main": "index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
   "dependencies": {
     "@supa-kit/auth-ui-vue": "^0.4.3",
     "@supabase/auth-js": "^2.71.1",
@@ -26,5 +30,9 @@
     "vuetify": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "eslint": "^9.37.0",
+    "neostandard": "^0.12.2"
   }
 }
