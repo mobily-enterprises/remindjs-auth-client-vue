@@ -153,7 +153,7 @@ export const AUTH_CONFIG_DEFAULTS = JSON.parse(JSON.stringify(DEFAULT_AUTH_CONFI
 
 export const authConfig = JSON.parse(JSON.stringify(DEFAULT_AUTH_CONFIG))
 
-function mergeInto(target, source) {
+function mergeInto (target, source) {
   if (!source || typeof source !== 'object') {
     return
   }
@@ -174,14 +174,14 @@ function mergeInto(target, source) {
   }
 }
 
-export function resetAuthConfig() {
+export function resetAuthConfig () {
   for (const key of Object.keys(authConfig)) {
     delete authConfig[key]
   }
   mergeInto(authConfig, AUTH_CONFIG_DEFAULTS)
 }
 
-export function applyAuthConfig(overrides = {}) {
+export function applyAuthConfig (overrides = {}) {
   if (!overrides || typeof overrides !== 'object') return
 
   if (overrides.providers) {
@@ -191,17 +191,17 @@ export function applyAuthConfig(overrides = {}) {
   mergeInto(authConfig, overrides)
 }
 
-export function getTimeout(key, fallback = 10000) {
+export function getTimeout (key, fallback = 10000) {
   return authConfig.timeouts?.[key] ?? fallback
 }
 
-export function getErrorMessage(code, fallback = null) {
+export function getErrorMessage (code, fallback = null) {
   return authConfig.errorHandling?.messages?.[code] ||
          fallback ||
          authConfig.errorHandling?.messages?.UNKNOWN_ERROR
 }
 
-export function shouldRetryError(errorCode, statusCode) {
+export function shouldRetryError (errorCode, statusCode) {
   const retryConfig = authConfig.retry || {}
 
   if (retryConfig.retryableErrors?.includes(errorCode)) {
@@ -213,7 +213,7 @@ export function shouldRetryError(errorCode, statusCode) {
   return false
 }
 
-export function checkRateLimit(action) {
+export function checkRateLimit (action) {
   const rateConfig = authConfig.rateLimiting
   if (!rateConfig?.enabled) return true
 
@@ -245,7 +245,7 @@ export function checkRateLimit(action) {
 }
 
 class CircuitBreaker {
-  constructor(name, config = authConfig.errorHandling.recovery.circuitBreaker) {
+  constructor (name, config = authConfig.errorHandling.recovery.circuitBreaker) {
     this.name = name
     this.config = config
     this.state = 'closed'
@@ -254,7 +254,7 @@ class CircuitBreaker {
     this.successCount = 0
   }
 
-  async execute(fn) {
+  async execute (fn) {
     if (!this.config?.enabled) {
       return fn()
     }
@@ -295,7 +295,7 @@ class CircuitBreaker {
     }
   }
 
-  reset() {
+  reset () {
     this.state = 'closed'
     this.failures = 0
     this.lastFailureTime = null

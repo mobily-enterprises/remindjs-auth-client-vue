@@ -1,4 +1,4 @@
-export function normalizeGoogleToken(decodedToken) {
+export function normalizeGoogleToken (decodedToken) {
   if (!decodedToken) {
     return null
   }
@@ -11,9 +11,9 @@ export function normalizeGoogleToken(decodedToken) {
       email: decodedToken.email || null,
       email_verified: decodedToken.email_verified || false,
       name: decodedToken.name ||
-            (decodedToken.given_name && decodedToken.family_name ?
-              `${decodedToken.given_name} ${decodedToken.family_name}` :
-              decodedToken.given_name ||
+            (decodedToken.given_name && decodedToken.family_name
+              ? `${decodedToken.given_name} ${decodedToken.family_name}`
+              : decodedToken.given_name ||
               decodedToken.family_name ||
               decodedToken.email?.split('@')[0] ||
               'User'),
@@ -43,6 +43,6 @@ export function normalizeGoogleToken(decodedToken) {
   }
 }
 
-export function normalizeGoogleSession(session) {
+export function normalizeGoogleSession (session) {
   return session
 }

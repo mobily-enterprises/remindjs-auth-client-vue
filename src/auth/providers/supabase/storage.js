@@ -1,13 +1,13 @@
 const memoryStore = new Map()
 
-function normalizeValue(value) {
+function normalizeValue (value) {
   if (value === undefined || value === null) return null
   return String(value)
 }
 
-function createAdapter(getStorage) {
+function createAdapter (getStorage) {
   return {
-    getItem(key) {
+    getItem (key) {
       try {
         const storage = getStorage()
         return storage ? storage.getItem(key) : null
@@ -17,7 +17,7 @@ function createAdapter(getStorage) {
       }
     },
 
-    setItem(key, value) {
+    setItem (key, value) {
       try {
         const storage = getStorage()
         if (!storage) return
@@ -27,7 +27,7 @@ function createAdapter(getStorage) {
       }
     },
 
-    removeItem(key) {
+    removeItem (key) {
       try {
         const storage = getStorage()
         if (!storage) return
@@ -40,24 +40,24 @@ function createAdapter(getStorage) {
 }
 
 const memoryStorageAdapter = {
-  getItem(key) {
+  getItem (key) {
     return memoryStore.has(key) ? memoryStore.get(key) : null
   },
-  setItem(key, value) {
+  setItem (key, value) {
     if (value === undefined || value === null) {
       memoryStore.delete(key)
       return
     }
     memoryStore.set(key, String(value))
   },
-  removeItem(key) {
+  removeItem (key) {
     memoryStore.delete(key)
   }
 }
 
 let sessionStorageAdapter = null
 
-function getSessionStorageAdapter() {
+function getSessionStorageAdapter () {
   if (typeof window === 'undefined' || !window.sessionStorage) {
     return null
   }
@@ -79,7 +79,7 @@ function getSessionStorageAdapter() {
   }
 }
 
-export function resolveSupabaseStorage(preference = 'memory') {
+export function resolveSupabaseStorage (preference = 'memory') {
   const originalPreference = preference
   const normalized = typeof preference === 'string'
     ? preference.trim().toLowerCase()

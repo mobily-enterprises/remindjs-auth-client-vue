@@ -4,38 +4,38 @@ import { registerAuthProvider } from '../../authProviders.js'
 import { normalizeSupabaseSession } from '../../normalizers/supabase.js'
 import { getAuthClientConfig } from '../../../runtimeConfig.js'
 
-function isSupabaseEnabled() {
+function isSupabaseEnabled () {
   const config = getAuthClientConfig() || {}
   const providers = Array.isArray(config.providers) ? config.providers : []
   const supabase = config.supabase || {}
   return providers.includes('supabase') && !!supabase.url && !!supabase.anonKey
 }
 
-function ensureSupabaseClient() {
+function ensureSupabaseClient () {
   return getSupabaseClient()
 }
 
-function getSupabaseSettings() {
+function getSupabaseSettings () {
   return getAuthClientConfig().supabase || {}
 }
 
 const supabaseAuthProvider = {
-  normalizeSession(rawSession) {
+  normalizeSession (rawSession) {
     return normalizeSupabaseSession(rawSession)
   },
 
-  async getStoredSession() {
+  async getStoredSession () {
     const supabase = ensureSupabaseClient()
     const { data: { session } } = await supabase.auth.getSession()
     return session
   },
 
-  async signOut() {
+  async signOut () {
     const supabase = ensureSupabaseClient()
     await supabase.auth.signOut()
   },
 
-  async handleTokenExpiry(userStore, originalRequest) {
+  async handleTokenExpiry (userStore, originalRequest) {
     try {
       const supabase = ensureSupabaseClient()
       const { data: { session }, error } = await supabase.auth.refreshSession()
@@ -57,7 +57,7 @@ const supabaseAuthProvider = {
     }
   },
 
-  async convertAnonymousAccount(email, password, metadata) {
+  async convertAnonymousAccount (email, password, metadata) {
     const supabase = ensureSupabaseClient()
     const { data, error } = await supabase.auth.updateUser({
       email,
@@ -69,16 +69,16 @@ const supabaseAuthProvider = {
     return data
   },
 
-  onAuthStateChange(callback) {
+  onAuthStateChange (callback) {
     const supabase = ensureSupabaseClient()
     return supabase.auth.onAuthStateChange(callback)
   },
 
-  get authClient() {
+  get authClient () {
     return ensureSupabaseClient().auth
   },
 
-  async signIn(email, password) {
+  async signIn (email, password) {
     const supabase = ensureSupabaseClient()
     const result = await supabase.auth.signInWithPassword({ email, password })
     if (result.data?.session) {
@@ -87,7 +87,7 @@ const supabaseAuthProvider = {
     return result
   },
 
-  async signUp(email, password, metadata = {}) {
+  async signUp (email, password, metadata = {}) {
     const supabase = ensureSupabaseClient()
     const result = await supabase.auth.signUp({
       email,
@@ -100,7 +100,7 @@ const supabaseAuthProvider = {
     return result
   },
 
-  async signInWithProvider(provider, redirectTo) {
+  async signInWithProvider (provider, redirectTo) {
     const supabase = ensureSupabaseClient()
     const result = await supabase.auth.signInWithOAuth({
       provider,
@@ -112,7 +112,7 @@ const supabaseAuthProvider = {
     return result
   },
 
-  async linkAccount(accessToken) {
+  async linkAccount (accessToken) {
     const csrfToken = document.cookie
       .split(';')
       .map(c => c.trim().split('='))
@@ -132,7 +132,7 @@ const supabaseAuthProvider = {
     return true
   },
 
-  getMetadata() {
+  getMetadata () {
     const settings = getSupabaseSettings()
     const configured = isSupabaseEnabled()
 

@@ -13,14 +13,14 @@ const DEFAULT_AUTH_CLIENT_CONFIG = {
 
 const SINGLETON_KEY = '__JSKIT_AUTH_CLIENT_SINGLETON__'
 
-function clone(value) {
+function clone (value) {
   return value ? JSON.parse(JSON.stringify(value)) : value
 }
 
 const TRUE_VALUES = new Set(['true', '1', 'yes', 'y', 'on'])
 const FALSE_VALUES = new Set(['false', '0', 'no', 'n', 'off'])
 
-function normalizeBoolean(value, defaultValue = false) {
+function normalizeBoolean (value, defaultValue = false) {
   if (value === undefined || value === null) return defaultValue
   if (typeof value === 'boolean') return value
   const str = String(value).trim().toLowerCase()
@@ -29,7 +29,7 @@ function normalizeBoolean(value, defaultValue = false) {
   return defaultValue
 }
 
-function normalizeString(value) {
+function normalizeString (value) {
   if (value === undefined || value === null) return undefined
   const str = String(value).trim()
   if (!str.length) return undefined
@@ -37,7 +37,7 @@ function normalizeString(value) {
   return str
 }
 
-function normalizeList(value) {
+function normalizeList (value) {
   if (Array.isArray(value)) {
     return value
       .map((item) => normalizeString(item))
@@ -51,7 +51,7 @@ function normalizeList(value) {
     .filter(Boolean)
 }
 
-function normalizeProviders(value, defaults, supabaseConfigured, googleConfigured) {
+function normalizeProviders (value, defaults, supabaseConfigured, googleConfigured) {
   if (value !== undefined) {
     const source = Array.isArray(value) ? value : normalizeList(value)
     const normalized = (Array.isArray(source) ? source : normalizeList(source))
@@ -69,7 +69,7 @@ function normalizeProviders(value, defaults, supabaseConfigured, googleConfigure
   return Array.from(computed)
 }
 
-function normalizeProviderName(value, fallback, providers) {
+function normalizeProviderName (value, fallback, providers) {
   const candidate = normalizeString(value)
   if (candidate && providers.includes(candidate)) {
     return candidate
@@ -81,7 +81,7 @@ function normalizeProviderName(value, fallback, providers) {
   return providers[0]
 }
 
-function normalizeSupabaseConfig(raw = {}) {
+function normalizeSupabaseConfig (raw = {}) {
   if (!raw) return null
 
   const url = normalizeString(raw.url)
@@ -101,7 +101,7 @@ function normalizeSupabaseConfig(raw = {}) {
   }
 }
 
-function normalizeGoogleConfig(raw = {}) {
+function normalizeGoogleConfig (raw = {}) {
   if (!raw) return null
 
   const clientId = normalizeString(raw.clientId)
@@ -111,7 +111,7 @@ function normalizeGoogleConfig(raw = {}) {
   return { clientId }
 }
 
-function normalizeAuthClientConfig(partial = {}) {
+function normalizeAuthClientConfig (partial = {}) {
   const normalized = clone(DEFAULT_AUTH_CLIENT_CONFIG)
 
   const normalizedSupabase = normalizeSupabaseConfig(partial.supabase)
@@ -166,7 +166,7 @@ function normalizeAuthClientConfig(partial = {}) {
   return normalized
 }
 
-function validateConfig(config) {
+function validateConfig (config) {
   if (!config || typeof config !== 'object') {
     throw new TypeError('configureAuthClient: configuration object is required')
   }
@@ -196,16 +196,16 @@ function validateConfig(config) {
   }
 }
 
-function createSingleton() {
+function createSingleton () {
   const state = {
     currentConfig: clone(DEFAULT_AUTH_CLIENT_CONFIG)
   }
 
-  function setCurrentConfig(value) {
+  function setCurrentConfig (value) {
     state.currentConfig = value
   }
 
-  function configure(partialConfig = {}) {
+  function configure (partialConfig = {}) {
     const normalized = normalizeAuthClientConfig(partialConfig)
     validateConfig(normalized)
 
@@ -219,11 +219,11 @@ function createSingleton() {
     return state.currentConfig
   }
 
-  function getConfig() {
+  function getConfig () {
     return state.currentConfig
   }
 
-  function resetConfig() {
+  function resetConfig () {
     setCurrentConfig(clone(DEFAULT_AUTH_CLIENT_CONFIG))
     resetAuthConfig()
     applyAuthConfig(state.currentConfig)
@@ -257,14 +257,14 @@ const singleton = (() => {
   return shared
 })()
 
-export function configureAuthClient(partialConfig = {}) {
+export function configureAuthClient (partialConfig = {}) {
   return singleton.configure(partialConfig)
 }
 
-export function getAuthClientConfig() {
+export function getAuthClientConfig () {
   return singleton.getConfig()
 }
 
-export function resetAuthClientConfig() {
+export function resetAuthClientConfig () {
   return singleton.reset()
 }

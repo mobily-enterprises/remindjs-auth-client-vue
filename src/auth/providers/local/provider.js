@@ -2,8 +2,7 @@ import { registerAuthProvider } from '../../authProviders.js'
 import { v4 as uuidv4 } from 'uuid'
 import { getAuthClientConfig } from '../../../runtimeConfig.js'
 
-
-function isLocalEnabled() {
+function isLocalEnabled () {
   const config = getAuthClientConfig() || {}
   const providers = Array.isArray(config.providers) ? config.providers : []
   return providers.includes('local')
@@ -12,7 +11,7 @@ function isLocalEnabled() {
 // Local anonymous session provider - no backend required
 const localAuthProvider = {
   // Normalize session to standard format
-  normalizeSession(rawSession) {
+  normalizeSession (rawSession) {
     if (!rawSession) return null
 
     return {
@@ -26,7 +25,7 @@ const localAuthProvider = {
   },
 
   // Get stored session from localStorage
-  async getStoredSession() {
+  async getStoredSession () {
     try {
       const stored = localStorage.getItem('local_anonymous_session')
       if (!stored) return null
@@ -47,12 +46,12 @@ const localAuthProvider = {
   },
 
   // Sign out - just clear local storage
-  async signOut() {
+  async signOut () {
     localStorage.removeItem('local_anonymous_session')
   },
 
   // Start anonymous session - creates a local-only session
-  async startAnonymousSession() {
+  async startAnonymousSession () {
     console.log('[Local Provider] Creating local anonymous session...')
 
     const userId = uuidv4()
@@ -60,7 +59,7 @@ const localAuthProvider = {
 
     const session = {
       access_token: token,
-      token: token,
+      token,
       provider: 'local',
       provider_id: userId,  // Provider ID at root level
       user: {
@@ -82,7 +81,7 @@ const localAuthProvider = {
   },
 
   // Handle token expiry - for local sessions, just extend
-  async handleTokenExpiry(userStore, originalRequest) {
+  async handleTokenExpiry (userStore, originalRequest) {
     try {
       const stored = localStorage.getItem('local_anonymous_session')
       if (!stored) return null
@@ -106,7 +105,7 @@ const localAuthProvider = {
   },
 
   // Refresh session - just extend the expiry
-  async refreshSession(currentSession) {
+  async refreshSession (currentSession) {
     if (!currentSession) return null
 
     currentSession.expires_at = Math.floor(Date.now() / 1000) + 24 * 60 * 60
@@ -116,12 +115,12 @@ const localAuthProvider = {
   },
 
   // Convert anonymous to permanent - not supported for local
-  async convertAnonymousAccount(email, password, metadata) {
+  async convertAnonymousAccount (email, password, metadata) {
     throw new Error('Local anonymous sessions cannot be converted. Please create a new account.')
   },
 
   // Get metadata
-  getMetadata() {
+  getMetadata () {
     return {
       name: 'local',
       displayName: 'Local Anonymous',

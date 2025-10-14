@@ -6,7 +6,7 @@ import { getAuthClientConfig } from '../../../runtimeConfig.js'
 
 const SESSION_META_KEY = 'google_session_meta'
 
-function getCookieValue(name) {
+function getCookieValue (name) {
   if (typeof document === 'undefined') return null
 
   const cookies = document.cookie ? document.cookie.split(';') : []
@@ -21,11 +21,11 @@ function getCookieValue(name) {
   return null
 }
 
-function getRefreshCsrfToken() {
+function getRefreshCsrfToken () {
   return getCookieValue('refresh_csrf')
 }
 
-function loadSessionMeta() {
+function loadSessionMeta () {
   try {
     const stored = localStorage.getItem(SESSION_META_KEY)
     if (!stored) return null
@@ -37,7 +37,7 @@ function loadSessionMeta() {
   }
 }
 
-function persistSessionMeta(meta) {
+function persistSessionMeta (meta) {
   try {
     localStorage.setItem(SESSION_META_KEY, JSON.stringify(meta))
   } catch (error) {
@@ -45,11 +45,11 @@ function persistSessionMeta(meta) {
   }
 }
 
-function clearSessionMeta() {
+function clearSessionMeta () {
   localStorage.removeItem(SESSION_META_KEY)
 }
 
-function isGoogleEnabled() {
+function isGoogleEnabled () {
   const config = getAuthClientConfig() || {}
   const providers = Array.isArray(config.providers) ? config.providers : []
   const google = config.google || {}
@@ -57,12 +57,12 @@ function isGoogleEnabled() {
 }
 
 const googleAuthProvider = {
-  normalizeSession(rawSession) {
+  normalizeSession (rawSession) {
     return normalizeGoogleSession(rawSession)
   },
 
-  async getStoredSession() {
-    let meta = loadSessionMeta()
+  async getStoredSession () {
+    const meta = loadSessionMeta()
 
     try {
       const csrfToken = getRefreshCsrfToken()
@@ -133,14 +133,14 @@ const googleAuthProvider = {
     }
   },
 
-  cacheSessionMeta(session) {
+  cacheSessionMeta (session) {
     persistSessionMeta({
       provider_id: session.provider_id,
       user: session.user || null
     })
   },
 
-  async linkAccount(credential) {
+  async linkAccount (credential) {
     const csrfToken = getRefreshCsrfToken()
 
     await axios.post('/api/auth/google/link', {
@@ -153,7 +153,7 @@ const googleAuthProvider = {
     return true
   },
 
-  async signOut() {
+  async signOut () {
     clearSessionMeta()
 
     try {
@@ -179,7 +179,7 @@ const googleAuthProvider = {
     return true
   },
 
-  async handleTokenExpiry(userStore, originalRequest) {
+  async handleTokenExpiry (userStore, originalRequest) {
     try {
       const { normalizedSession } = storeToRefs(userStore)
       const currentSession = normalizedSession.value
@@ -213,7 +213,6 @@ const googleAuthProvider = {
       originalRequest.headers['Authorization'] = `Bearer ${data.access_token}`
       originalRequest.headers['X-Auth-Provider'] = 'google'
       return originalRequest
-
     } catch (error) {
       console.error('Google token refresh failed:', error)
       clearSessionMeta()
@@ -221,15 +220,15 @@ const googleAuthProvider = {
     }
   },
 
-  async startAnonymousSession() {
+  async startAnonymousSession () {
     throw new Error('Google does not support anonymous sessions')
   },
 
-  async convertAnonymousAccount() {
+  async convertAnonymousAccount () {
     throw new Error('Google does not support anonymous account conversion')
   },
 
-  getMetadata() {
+  getMetadata () {
     return {
       name: 'google',
       displayName: 'Google',

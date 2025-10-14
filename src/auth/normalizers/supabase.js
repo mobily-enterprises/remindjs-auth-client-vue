@@ -1,4 +1,4 @@
-export function normalizeSupabaseToken(decodedToken) {
+export function normalizeSupabaseToken (decodedToken) {
   if (!decodedToken) {
     return null
   }
@@ -25,7 +25,7 @@ export function normalizeSupabaseToken(decodedToken) {
   }
 }
 
-export function normalizeSupabaseSession(session) {
+export function normalizeSupabaseSession (session) {
   if (!session) {
     return null
   }

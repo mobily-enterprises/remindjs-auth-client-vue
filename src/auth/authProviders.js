@@ -19,23 +19,23 @@
  */
 const authProviders = {}
 
-export function registerAuthProvider(name, provider) {
+export function registerAuthProvider (name, provider) {
   authProviders[name] = provider
 }
 
-export function getAuthProvider(name) {
+export function getAuthProvider (name) {
   return authProviders[name]
 }
 
-export function hasAuthProvider(name) {
+export function hasAuthProvider (name) {
   return name in authProviders
 }
 
-export function getAllProviderNames() {
+export function getAllProviderNames () {
   return Object.keys(authProviders)
 }
 
-export async function callAuthProviderMethod(providerName, methodName, ...args) {
+export async function callAuthProviderMethod (providerName, methodName, ...args) {
   const provider = authProviders[providerName]
   const method = provider?.[methodName]
   if (typeof method === 'function') {
@@ -48,7 +48,7 @@ export async function callAuthProviderMethod(providerName, methodName, ...args) 
  * Get metadata for all configured providers
  * Used by UI components to dynamically render provider options
  */
-export function getAllProviderMetadata() {
+export function getAllProviderMetadata () {
   const metadata = []
 
   for (const name of getAllProviderNames()) {

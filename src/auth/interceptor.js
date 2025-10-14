@@ -34,7 +34,7 @@ import { callAuthProviderMethod } from './authProviders.js'
 
 let routerRef = null
 
-export function setAuthRouter(router) {
+export function setAuthRouter (router) {
   routerRef = router
 }
 
@@ -67,7 +67,7 @@ const ERROR_CATEGORIES = {
 
 // WHY: Different error types need different retry strategies
 // Network errors are retryable, auth errors are not
-function categorizeError(error) {
+function categorizeError (error) {
   if (!error.response) {
     // Network error or timeout
     if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
@@ -93,13 +93,13 @@ function categorizeError(error) {
 
 // WHY: Exponential backoff prevents retry storms that can DDoS your own servers
 // Jitter prevents all clients from retrying at exactly the same time
-function calculateRetryDelay(retryCount, baseDelay = INTERCEPTOR_CONFIG.retryDelay) {
+function calculateRetryDelay (retryCount, baseDelay = INTERCEPTOR_CONFIG.retryDelay) {
   const jitter = Math.random() * 200 // Add 0-200ms jitter
   return baseDelay * Math.pow(INTERCEPTOR_CONFIG.backoffMultiplier, retryCount - 1) + jitter
 }
 
 // Log error details for debugging
-function logError(error, context = {}) {
+function logError (error, context = {}) {
   if (!INTERCEPTOR_CONFIG.enableDetailedLogging) return
 
   const errorInfo = {
@@ -129,19 +129,19 @@ function logError(error, context = {}) {
 }
 
 // Subscribe to token refresh completion
-function subscribeTokenRefresh(callback) {
+function subscribeTokenRefresh (callback) {
   refreshSubscribers.push(callback)
 }
 
 // Notify all subscribers when token is refreshed
-function onTokenRefreshed(token) {
+function onTokenRefreshed (token) {
   refreshSubscribers.forEach(callback => callback(token))
   refreshSubscribers = []
 }
 
 // WHY: Multiple requests can fail with 401 simultaneously - this prevents
 // multiple token refreshes and ensures all requests use the new token
-async function handleTokenRefresh(userStore, originalRequest) {
+async function handleTokenRefresh (userStore, originalRequest) {
   // If already refreshing, queue this request
   if (isRefreshing) {
     return new Promise((resolve) => {
@@ -163,7 +163,7 @@ async function handleTokenRefresh(userStore, originalRequest) {
       originalRequest
     )
 
-    const timeoutPromise = new Promise((_, reject) => {
+    const timeoutPromise = new Promise((resolve, reject) => {
       setTimeout(() => reject(new Error('Token refresh timeout')), INTERCEPTOR_CONFIG.tokenRefreshTimeout)
     })
 
@@ -204,7 +204,7 @@ async function handleTokenRefresh(userStore, originalRequest) {
 
 // WHY: Not all errors are worth retrying - this prevents wasting resources
 // on permanent failures while recovering from transient ones
-function shouldRetry(error, retryCount) {
+function shouldRetry (error, retryCount) {
   // Don't retry if max retries exceeded
   if (retryCount >= INTERCEPTOR_CONFIG.maxRetries) {
     return false
@@ -239,7 +239,7 @@ function shouldRetry(error, retryCount) {
 }
 
 // Get retry delay based on error type
-function getRetryDelay(error, retryCount) {
+function getRetryDelay (error, retryCount) {
   const category = categorizeError(error)
 
   if (category === ERROR_CATEGORIES.RATE_LIMIT) {
@@ -261,7 +261,7 @@ function getRetryDelay(error, retryCount) {
   return calculateRetryDelay(retryCount)
 }
 
-export function setupAuthInterceptor(router) {
+export function setupAuthInterceptor (router) {
   if (router) {
     routerRef = router
   }

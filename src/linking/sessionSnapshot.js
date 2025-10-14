@@ -1,6 +1,6 @@
 const CLONE_ERROR_MESSAGE = '[Linking] Failed to clone session snapshot:'
 
-function cloneSession(session) {
+function cloneSession (session) {
   if (!session) return null
   try {
     return JSON.parse(JSON.stringify(session))
@@ -10,7 +10,7 @@ function cloneSession(session) {
   }
 }
 
-export function createLinkingSessionSnapshot(store) {
+export function createLinkingSessionSnapshot (store) {
   const currentProvider = store.currentProvider || null
   const currentSession = typeof store.normalizedSession === 'undefined'
     ? null
@@ -22,7 +22,7 @@ export function createLinkingSessionSnapshot(store) {
   }
 }
 
-export async function restoreLinkingSessionSnapshot(store, snapshot, linkedProviderName = null) {
+export async function restoreLinkingSessionSnapshot (store, snapshot, linkedProviderName = null) {
   if (!snapshot || !snapshot.session || !snapshot.provider) {
     return false
   }

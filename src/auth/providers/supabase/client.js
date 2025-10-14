@@ -4,7 +4,7 @@ import { resolveSupabaseStorage } from './storage.js'
 
 const SUPABASE_STATE_KEY = '__JSKIT_SUPABASE_CLIENT_STATE__'
 
-function getState() {
+function getState () {
   const existing = globalThis[SUPABASE_STATE_KEY]
   if (existing) return existing
   const state = {
@@ -18,12 +18,12 @@ function getState() {
 
 const state = getState()
 
-export function configureSupabase(credentials) {
+export function configureSupabase (credentials) {
   state.currentCredentials = credentials || null
   resetSupabaseClient()
 }
 
-export function getSupabaseClient() {
+export function getSupabaseClient () {
   const credentials = state.currentCredentials
   if (!credentials?.url || !credentials?.anonKey) {
     throw new Error('Supabase client not configured. Call configureAuthClient() with supabase credentials before using the Supabase provider.')
@@ -50,7 +50,7 @@ export function getSupabaseClient() {
   return state.cachedClient
 }
 
-export function resetSupabaseClient() {
+export function resetSupabaseClient () {
   state.cachedClient = null
   state.cachedSignature = null
 }

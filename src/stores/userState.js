@@ -59,7 +59,7 @@ export const useUserStateStore = defineStore('userState', () => {
   const isAnonymous = computed(() => normalizedSession.value?.isAnonymous || false)
 
   // Error handling utilities
-  function setError(type, message, details = null) {
+  function setError (type, message, details = null) {
     errorState.hasError = true
     errorState.errorType = type
     errorState.errorMessage = message
@@ -82,7 +82,7 @@ export const useUserStateStore = defineStore('userState', () => {
     }
   }
 
-  function clearError() {
+  function clearError () {
     errorState.hasError = false
     errorState.errorType = null
     errorState.errorMessage = null
@@ -90,7 +90,7 @@ export const useUserStateStore = defineStore('userState', () => {
     errorState.retryCount = 0
   }
 
-  async function trackError(type, message, details) {
+  async function trackError (type, message, details) {
     try {
       if (authConfig.errorHandling.errorTracking?.endpoint) {
         await axios.post(authConfig.errorHandling.errorTracking.endpoint, {
@@ -117,7 +117,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Retry wrapper with exponential backoff
-  async function withRetry(operation, operationName, maxRetries = authConfig.retry.maxAttempts) {
+  async function withRetry (operation, operationName, maxRetries = authConfig.retry.maxAttempts) {
     let lastError
 
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
@@ -169,7 +169,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Set session with comprehensive error handling
-  async function setSession(rawSession, providerName = null) {
+  async function setSession (rawSession, providerName = null) {
     try {
       clearError()
 
@@ -260,7 +260,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Fetch user profile with retry and error handling
-  async function fetchProfile() {
+  async function fetchProfile () {
     if (!token.value || isAnonymous.value) {
       clearError()
       return false
@@ -350,7 +350,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Start anonymous session with error handling
-  async function startAnonymousSession() {
+  async function startAnonymousSession () {
     if (!authConfig.allowAnonymous) {
       setError(
         ERROR_TYPES.ANONYMOUS_NOT_ALLOWED,
@@ -402,7 +402,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Convert anonymous account with error handling
-  async function convertAnonymousAccount(email, password, name) {
+  async function convertAnonymousAccount (email, password, name) {
     if (!isAnonymous.value) {
       setError(
         ERROR_TYPES.ANONYMOUS_CONVERSION_FAILED,
@@ -461,7 +461,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Sign out with error handling
-  async function signOut() {
+  async function signOut () {
     loading.value = true
     clearError()
 
@@ -519,7 +519,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Initialize auth state with comprehensive error recovery
-  async function initialize() {
+  async function initialize () {
     loading.value = true
     clearError()
 
@@ -582,7 +582,7 @@ export const useUserStateStore = defineStore('userState', () => {
   }
 
   // Session health check
-  async function checkSessionHealth() {
+  async function checkSessionHealth () {
     if (!isAuthenticated.value) return true
 
     const now = Date.now()
